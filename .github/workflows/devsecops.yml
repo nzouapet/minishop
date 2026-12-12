@@ -8,8 +8,24 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
+  secrets-scan:
+    name: Detection de secrets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer tout l'historique
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Analyse Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   quality:
     name: Controle de qualite
     runs-on: ubuntu-latest
