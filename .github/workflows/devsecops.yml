@@ -49,3 +49,6 @@ jobs:
 
       - name: Verifier le CSS
         run: npm run lint:css
+
+      - name: Audit des dependances d'outillage (npm audit)
+        run: npm audit --audit-level=high
