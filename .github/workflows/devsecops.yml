@@ -52,3 +52,17 @@ jobs:
 
       - name: Audit des dependances d'outillage (npm audit)
         run: npm audit --audit-level=high
+
+  docker:
+    name: Docker
+    needs: [secrets-scan, quality]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code source
+        uses: actions/checkout@v4
+
+      - name: Lint du Dockerfile (Hadolint)
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile
