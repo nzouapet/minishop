@@ -1,4 +1,4 @@
-FROM nginxinc/nginx-unprivileged:1.30-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 USER root
 # hadolint ignore=DL3017
 RUN apk upgrade --no-cache
